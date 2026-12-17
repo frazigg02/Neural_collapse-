@@ -1,0 +1,34 @@
+E-13 | MiniNet, Trial 5 | t = 0
+
+Consultazione
+Estrai l'archivio e apri un terminale nella cartella che contiene notebooks e results.
+Usa un ambiente Python con JupyterLab, NumPy e pandas.
+    python -m pip install jupyterlab numpy pandas
+    python -m jupyter lab notebooks/E-13.ipynb
+Lascia RICALCOLA = False ed esegui tutte le celle. Non serve collegarsi a Drive.
+Il notebook ricompone le misure dalle tabelle intermedie, ricalcola le statistiche
+delle AUC dalle permutazioni salvate e mostra la figura UMAP.
+Il campione di controllo comprende solo sequenze assenti dal training.
+
+Replica completa
+Copia il contenuto dell'archivio nella radice di una copia aggiornata di
+https://github.com/frazigg02/Neural_collapse-
+Servono i due file già presenti sul ramo main al momento della verifica.
+    data/processed/ustc_tfc2016_preprocessed.parquet
+    res/pretraining/best_encoder.pt
+La testa casuale originale è inclusa in results/E13/head_random_t0.pt.
+Il notebook controlla l'identità di tutti e tre i file prima del ricalcolo.
+    python -m pip install -r requirements-E13.txt
+Imposta RICALCOLA = True e avvia da un kernel nuovo. I risultati vengono
+scritti in results/E13_replica_v2. Per una replica da zero usa una copia
+senza questa cartella. Il ricalcolo completo può richiedere molte ore.
+Le versioni delle dipendenze non sono bloccate. Scarti numerici sono possibili.
+
+Risultati in results/E13
+E13_tabella_principale_t0.csv contiene 41 misure, incluse le sei misure kNN
+con parità risolte tramite indice originale.
+E13_AUC_sequenze_nuove_t0.csv contiene le 9 AUC di controllo.
+UMAP/UMAP_z_cls_t0.pdf mostra un campione stratificato di 20.000 flussi.
+Le 28 serie di 1.000 permutazioni possono alimentare più misure ciascuna.
+Gli intervalli riportano i percentili 2,5 e 97,5 della distribuzione nulla.
+I p-value sono riportati senza correzione per confronti multipli.
